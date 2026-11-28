@@ -30,3 +30,33 @@ print("Maximum height =", (u**2*(sin_theta**2))/(2*g))
 print("Range =", (u**2*math.sin(math.radians(2*theta)))/g)
 
 print("Thank you !")
+
+
+import matplotlib.pyplot as plt
+
+# 1. Create empty lists to store the path
+x_list = []
+y_list = []
+
+# 2. Calculate positions second-by-second
+t = 0
+total_time = (2 * u * sin_theta) / g
+cos_theta = math.cos(math.radians(theta))
+
+while t <= total_time:
+    x = u * cos_theta * t
+    y = (u * sin_theta * t) - (0.5 * g * t * t)
+    
+    x_list.append(x)
+    y_list.append(y)
+    
+    t = t + 0.1  # Move forward by 0.1 seconds
+
+# 3. Draw the graph
+plt.plot(x_list, y_list)
+plt.title("Projectile Path on " + planet)
+plt.xlabel("Distance (m)")
+plt.ylabel("Height (m)")
+plt.grid(True)
+plt.legent()
+plt.show()
