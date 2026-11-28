@@ -1,0 +1,32 @@
+
+import math
+
+print("Hey !, This is a physics kinematics calculator")
+
+u = float(input("Enter your initial velocity (m/s): "))
+theta = float(input("Enter your angle of projection (degrees): "))
+
+# Planet selection
+planets = {
+    "Earth": 9.81,
+    "Moon": 1.62,
+    "Mars": 3.71,
+    "Jupiter": 24.79,
+    "Venus": 8.87
+}
+
+print("\nAvailable planets:", list(planets.keys()))
+
+planet = input("Choose a planet: ").strip().title()
+g = planets[planet]
+
+sin_theta = math.sin(math.radians(theta))
+
+print("\nAnswers:")
+print("Planet =", planet)
+print("Gravity =", g, "m/s²")
+print("Time of flight =", (2*u*sin_theta)/g)
+print("Maximum height =", (u**2*(sin_theta**2))/(2*g))
+print("Range =", (u**2*math.sin(math.radians(2*theta)))/g)
+
+print("Thank you !")
